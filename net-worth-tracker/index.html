@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Personal Net Worth Tracker | Astra OS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">ASTRA OS · WEALTH INTELLIGENCE</p><h1>Personal Net Worth Tracker</h1><p class="muted">A clean snapshot of your assets, liabilities and wealth trajectory.</p></div>
+      <button id="resetBtn" class="ghost">Reset demo data</button>
+    </header>
+
+    <section class="cards" id="summaryCards"></section>
+
+    <section class="grid two">
+      <article class="panel"><div class="panel-head"><div><h2>Net worth trend</h2><p class="muted">Monthly snapshots</p></div></div><div class="chart-wrap"><canvas id="trendChart" height="220"></canvas></div></article>
+      <article class="panel"><div class="panel-head"><div><h2>Asset allocation</h2><p class="muted">By current value</p></div></div><div id="allocation" class="allocation"></div></article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel"><div class="panel-head"><div><h2>Assets</h2><p class="muted">Add or update what you own.</p></div><button class="primary" data-open="assetModal">+ Add asset</button></div><div id="assetsTable"></div></article>
+      <article class="panel"><div class="panel-head"><div><h2>Liabilities</h2><p class="muted">Track outstanding obligations.</p></div><button class="primary" data-open="liabilityModal">+ Add liability</button></div><div id="liabilitiesTable"></div></article>
+    </section>
+
+    <section class="panel insight"><div><p class="eyebrow">INSIGHT ENGINE</p><h2 id="insightTitle">Your financial snapshot</h2><p id="insightText" class="muted"></p></div><div class="score" id="healthScore">—</div></section>
+  </main>
+
+  <div class="modal" id="assetModal"><form class="modal-card" id="assetForm"><button type="button" class="close" data-close>×</button><h2>Add asset</h2><label>Name<input name="name" required placeholder="e.g. HDFC Savings Account"></label><label>Category<select name="category"><option>Cash & Bank</option><option>Mutual Funds</option><option>Stocks</option><option>Bonds / FDs</option><option>Gold</option><option>Real Estate</option><option>Other</option></select></label><label>Current value (₹)<input name="value" type="number" min="0" step="0.01" required></label><button class="primary wide">Save asset</button></form></div>
+  <div class="modal" id="liabilityModal"><form class="modal-card" id="liabilityForm"><button type="button" class="close" data-close>×</button><h2>Add liability</h2><label>Name<input name="name" required placeholder="e.g. Personal Loan"></label><label>Type<select name="category"><option>Home Loan</option><option>Vehicle Loan</option><option>Personal Loan</option><option>Education Loan</option><option>Credit Card</option><option>Other</option></select></label><label>Outstanding (₹)<input name="value" type="number" min="0" step="0.01" required></label><button class="primary wide">Save liability</button></form></div>
+  <script src="app.js"></script>
+</body>
+</html>
